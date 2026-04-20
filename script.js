@@ -16,6 +16,8 @@
 //Write a function that deletes the existing grid.Takes what the user has entered as a parameter and then divides the space by the number of squares
 
 
+
+
 function boxMaker(){
     let boxNumber=prompt ("Please enter how many boxes you want per side (Max 100)")
     const currentb=document.querySelector(".boxes")
@@ -48,5 +50,14 @@ const play=document.querySelectorAll(".play")
 play.forEach(play=>play.addEventListener("mouseover", (e) => changecolor(e.target)))
 
 function changecolor(target){
-target.classList.add("color")
+r= getRandomInt(256)
+g= getRandomInt(256)
+b= getRandomInt(256)
+let rgb=`rgb(${r},${g},${b})`
+target.style.backgroundColor=rgb
 };
+
+function getRandomInt(max){
+    return Math.floor(Math.random()*max)
+}
+
